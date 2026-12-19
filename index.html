@@ -1,0 +1,85 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Practice • 58</title>
+<style>
+*{box-sizing:border-box}body{background:#101b25;color:#eff3f5;margin:0;font:17px/1.55 system-ui}main{max-width:760px;margin:6vh auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font: bold 14px monospace;letter-spacing:2px;color:#e3ba80;border-bottom:1px solid #41505b;padding-bottom:20px}section{padding:32px 0}h1,h2{font:normal clamp(30px,5vw,44px)/1.24 Georgia;margin:20px 0}h2{font-size:clamp(25px,4vw,34px)}p,small{color:#bbc9d4}button,input{font:inherit;padding:14px 18px;border:1px solid #526574;border-radius:8px;color:inherit;background:#1a2b39;max-width:100%}button{cursor:pointer;flex:auto}button:hover,button:focus{border-color:#e3ba80}button:disabled{cursor:default}input{width:100%;margin-bottom:14px}.gold{background:#e3ba80;color:#142332;font-weight:650}.ok{color:#8fe0bc}.bad{color:#ffac98}article{padding:18px;background:#1a2b39;margin:20px 0;border-radius:8px}article p{margin:6px 0}progress{width:100%;accent-color:#e3ba80;height:6px}b{color:#e3ba80}header button{flex:none;padding:7px 12px;font:14px system-ui}#next{width:100%}
+</style><main><header>ENGLISH / PRACTICE <button onclick="home()">В начало</button></header><section id="app"></section></main>
+<script>
+const bank=`
+_ rent, we pay for electricity and water.|Apart from|According to|Помимо аренды мы оплачиваем свет и воду. Apart from здесь добавляет ещё одну статью расходов.
+I need to _ for a deposit on a flat.|save up|give up|Копить на цель — save up for. Give up означает «отказаться».
+The fastest _ in the park has three loops.|rollercoaster|lift|Американские горки легко узнать по подсказке three loops — три мёртвые петли.
+The view from the summit was _.|breathtaking|frightened|Вид захватывал дух. Frightened описывает того, кто испытывает страх.
+We've only _ moved into this office.|recently|occasionally|Мы переехали совсем недавно. Occasionally обозначает повторяемость действия.
+I _ meeting your team next week.|look forward to|look forward|Жду встречи с нетерпением. Здесь to — предлог, поэтому дальше стоит meeting.
+We pack our _ back into its box every January.|artificial Christmas tree|Christmas present|Искусственную ёлку каждый январь убирают в коробку. Christmas пишется с заглавной буквы.
+I'm not sure. _ we should wait another day.|Perhaps|On average|Perhaps выражает неуверенность — «возможно».
+I bought 50 _ in a technology company.|shares|loans|Shares — акции, то есть доли в компании. Loan — заём.
+The bank approved my _ application.|loan|salary|Loan application — заявка на кредит. Банк одобрил её.
+Under the terms of the will, his sons will _ the house.|inherit|owe|По завещанию сыновья унаследуют дом. После inherit объект ставится без предлога.
+We aim to _ energy costs by 15%.|reduce|increase|Reduce costs — снизить расходы. By 15% означает «на 15%».
+We need faster _ for video calls.|broadband|capacity|Broadband — широкополосное подключение к интернету.
+Soap, toilet paper and washing powder are _.|household essentials|household appliances|Это необходимые в быту товары. Appliances — бытовая техника.
+The factory buys steel in large _.|quantities|quantity|In large quantities — в больших количествах. Здесь нужно множественное число.
+You need a passport to _ from the UK to Japan.|go abroad|go to abroad|Ехать за границу — go abroad. Перед abroad предлог to не нужен.
+I really _ your help with the move.|appreciate|look forward|Я очень ценю вашу помощь. После appreciate можно сразу поставить your help.
+Is there an extra _ for late checkout?|charge|loan|Extra charge — доплата за услугу, здесь за поздний выезд.
+We're organising a charity run to _ for a local hospital.|raise money|earn a salary|Цель забега — собрать деньги для больницы. Raise money for указывает, кому помогут.
+It's beyond my budget. I _ to buy it.|can't afford|can't owe|Мне это не по карману. После afford перед глаголом ставим to.
+You lent me £80 and I've paid back £50. I still _ you £30.|owe|own|Я ещё должен вам 30 фунтов. Own значит «владеть».
+After the renovation, the flat could _ twice as much.|be worth|worth|Квартира может стоить вдвое дороже. После could нужна форма be worth.
+Could you _ to the station? My car won't start.|give me a lift|give me a hand|Give someone a lift — подвезти кого-то. Получателя ставим между give и a lift.
+We bought day passes to the _ to try all the rides.|amusement park|car park|Парк развлечений — amusement park. Car park — парковка.
+Will you _ the conference in person?|attend|attend to|Attend a conference — посетить конференцию. Attend to означает «заняться чем-либо».
+I was _ by the cruelty shown in the footage.|horrified|breathtaking|Жестокость на видео вызвала ужас и потрясение. Horrified передаёт сильную реакцию.
+I _ deleted the file. I meant to rename it.|accidentally|deliberately|Файл удалили случайно. Deliberately означало бы «намеренно».
+The dog was _ of thunder and hid under the bed.|frightened|frightening|Собака боялась грома. Frightening означает «пугающий».
+The parrot's _ has metal bars and a small door.|cage|nest|Клетка — cage. На неё указывают прутья и дверца. Nest — гнездо.
+At dawn we _ the chickens so they could roam freely.|let out|locked up|Let out — выпустили наружу. Форма let в прошедшем времени не меняется.
+I _ with my new colleagues. We often have lunch together.|get on well|get away|Хорошо ладить с кем-то — get on well with someone.
+I didn't _ him at first because he'd shaved off his beard.|recognise|research|Сначала я его не узнал. Recognise — британское написание.
+I normally cycle to work, but _ I take the bus.|occasionally|always|Иногда езжу на автобусе. Occasionally значит «время от времени».
+I'm trying to _ coffee and drink more water.|cut down on|cut down|Чтобы сказать «сократить потребление кофе», нужен предлог on.
+The council plans to _ parking on this street entirely.|ban|reduce|Entirely указывает на полный запрет парковки. Reduce означает «сократить».
+Experienced engineers can _ in this industry.|earn a good salary|win a good salary|Хорошую зарплату зарабатывают — earn a good salary. Win используют для выигрышей.
+My father's new wife is my _. She isn't my mother.|stepmother|half-sister|Жена отца, которая не является вашей матерью, — мачеха.
+My wife's brother is my _.|brother-in-law|half-brother|Брат жены — шурин. Brother-in-law также может обозначать мужа сестры.
+We have the same father but different mothers. She's my _.|half-sister|stepsister|У нас один общий родитель. Stepsister — сводная сестра через брак родителей.
+The shelter takes in _ living on the streets without owners.|stray dogs|guide dogs|Бездомные собаки — stray dogs. Guide dogs — собаки-поводыри.
+I have no brothers or sisters. I'm an _.|only child|eldest child|Only child — единственный ребёнок. Eldest — старший из нескольких.
+They hope to _ a child and become legal parents.|adopt|adapt|Adopt — усыновить или удочерить. Adapt — приспособить.
+We invited only our parents and siblings, just our _.|immediate family|extended family|Здесь речь о ближайших родственниках — родителях, братьях и сёстрах.
+My _ includes my cousins, aunts and uncles.|extended family|immediate family|Extended family — более широкий круг родных, включая двоюродных братьев и сестёр, тёть и дядей.
+We drove 900 km in three days, covering 300 km a day _.|on average|by accident|900 делим на 3 и получаем в среднем 300 км в день.
+We had an _ about who should pay the bill.|argument|agreement|Have an argument about — поспорить о чём-то. Agreement означает «согласие».
+They often _ over money and stop speaking for days.|quarrel|agree|Quarrel over money — ссориться из-за денег. Здесь нужен глагол.
+What do you do to _ after a bad day?|cheer yourself up|let yourself out|Поднять себе настроение — cheer yourself up. Местоимение стоит перед up.
+I cover his shifts when he's away, and _.|vice versa|on average|И наоборот — он подменяет меня, когда меня нет.
+Roadworks could _ traffic and cause long delays.|disrupt|improve|Disrupt traffic — нарушить движение, вызвать перебои.
+The team is doing _ into sleep patterns.|research|a research|Проводить исследование — do research. В этом значении research обычно неисчисляемое.
+The scientists are studying how the _ spreads from person to person.|disease|salary|Disease — заболевание. Spreads здесь означает «передаётся».
+I _ taking an earlier train.|suggest|suggest to|Предлагаю поехать более ранним поездом. После suggest можно использовать форму на -ing.
+Drivers need to stay _ on long journeys.|alert|asleep|Stay alert — сохранять бдительность.
+_ the latest report, sales rose by 8%.|According to|Apart from|По данным последнего отчёта. According to вводит источник информации.
+Engineers will _ a safety inspection tomorrow.|carry out|carry away|Carry out an inspection — провести проверку.
+Our support team knows how to _ complaints.|deal with|deal to|Deal with complaints — работать с жалобами. Нужен предлог with.
+The stadium has a seating _ of 45,000.|capacity|quantity|Seating capacity — количество зрительских мест, то есть вместимость.
+`.trim().split('\n').map(l=>l.split('|')),app=document.querySelector('#app')
+let list,i,wrong,locked
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function home(){app.innerHTML=`<small>58 СЛОВ И ВЫРАЖЕНИЙ</small><h1>Английский в ситуациях</h1><p>Финансы, работа, семья и повседневная жизнь. Выберите ответ, восстановите слово по буквам или соберите фразу. После каждого задания вы получите пояснение на русском.</p><h3>Сколько вопросов пройти?</h3><div class="row">${[12,24,36].map(n=>`<button onclick="start(shuffle(bank).slice(0,${n}))">${n} вопросов</button>`).join('')}</div><p>Каждый запуск даёт новую случайную подборку без повторов. В конце можно ещё раз пройти сложные задания.</p>`}
+function start(a){list=a;i=0;wrong=[];show()}
+function show(){locked=false
+let [s,a,b]=list[i],multi=a.includes(' '),mode=i%3===1?1:i%3===2&&multi?2:0
+let parts=shuffle(a.split(' '));if(parts.join(' ')===a)parts.reverse()
+app.innerHTML=`<div class="row"><small>ВОПРОС ${i+1} / ${list.length}</small><small>Верно · ${i-wrong.length}</small></div><progress value="${i}" max="${list.length}"></progress><p>${['Выберите один из двух вариантов','Введите пропущенное слово или выражение по подсказке','Нажмите на слова в правильном порядке'][mode]}</p><h2 lang="en">${s.replace('_','<b>_____</b>')}</h2><div id="task" class="row"></div><div id="feedback"></div>`
+let t=document.querySelector('#task')
+if(!mode)shuffle([a,b]).forEach(x=>{let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>check(x);t.append(btn)})
+else if(mode===1){t.innerHTML=`<form style="width:100%"><p style="font-family:monospace">${a.replace(/\B[a-z]/gi,'_')}</p><input aria-label="Ответ" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Ответ на английском"><button class="gold">Проверить</button> <button type="button" onclick="check('')">Не знаю</button></form>`;t.firstChild.onsubmit=e=>{e.preventDefault();check(t.querySelector('input').value)}}
+else{let words=[];t.innerHTML='<article style="width:100%">…</article>';parts.forEach(x=>{let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>{words.push(x);btn.disabled=true;btn.style.opacity=.4;t.firstChild.textContent=words.join(' ')};t.append(btn)});let controls=document.createElement('div');controls.style.width='100%';controls.innerHTML='<button onclick="show()">Сбросить</button> <button class="gold">Проверить</button>';controls.lastChild.onclick=()=>check(words.join(' '));t.append(controls)}}
+const norm=x=>x.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[-‑–]/g,' ').replace(/\s+/g,' ').replace('recognize','recognise').replace('roller coaster','rollercoaster').replace('cannot afford',"can't afford")
+function check(x){if(locked)return;locked=true;let [s,a,b,c]=list[i],ok=norm(x)===norm(a);if(!ok)wrong.push([list[i],x])
+document.querySelector('#task').textContent='Ваш ответ — '+(x.trim()||'пропуск')
+document.querySelector('#feedback').innerHTML=`<article><strong class="${ok?'ok':'bad'}">${ok?'Верно':'Стоит повторить'}</strong><p>${s.replace('_','<b>'+a+'</b>')}</p>${c}</article><button id="next" class="gold" onclick="advance()">${i+1===list.length?'Результат':'Дальше →'}</button>`}
+function advance(){if(++i<list.length)return show()
+app.innerHTML=`<small>РЕЗУЛЬТАТ</small><h1>${i-wrong.length} из ${i} · ${Math.round(100*(i-wrong.length)/i)}%</h1><div class="row">${wrong.length?'<button class="gold" onclick="start(wrong.map(w=>w[0]))">Повторить ошибки</button>':'Все ответы верны!'}<button onclick="home()">Новый тест</button></div>`+wrong.map(([[s,a,b,c]])=>`<article>${s.replace('_','<b>'+a+'</b>')}<p>${c}</p></article>`).join('')}
+home()
+</script></html>
