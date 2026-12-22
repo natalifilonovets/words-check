@@ -1,9 +1,17 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Practice • 58</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Practice</title>
 <style>
 *{box-sizing:border-box}body{background:#101b25;color:#eff3f5;margin:0;font:17px/1.55 system-ui}main{max-width:760px;margin:6vh auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font: bold 14px monospace;letter-spacing:2px;color:#e3ba80;border-bottom:1px solid #41505b;padding-bottom:20px}section{padding:32px 0}h1,h2{font:normal clamp(30px,5vw,44px)/1.24 Georgia;margin:20px 0}h2{font-size:clamp(25px,4vw,34px)}p,small{color:#bbc9d4}button,input{font:inherit;padding:14px 18px;border:1px solid #526574;border-radius:8px;color:inherit;background:#1a2b39;max-width:100%}button{cursor:pointer;flex:auto}button:hover,button:focus{border-color:#e3ba80}button:disabled{cursor:default}input{width:100%;margin-bottom:14px}.gold{background:#e3ba80;color:#142332;font-weight:650}.ok{color:#8fe0bc}.bad{color:#ffac98}article{padding:18px;background:#1a2b39;margin:20px 0;border-radius:8px}article p{margin:6px 0}progress{width:100%;accent-color:#e3ba80;height:6px}b{color:#e3ba80}header button{flex:none;padding:7px 12px;font:14px system-ui}#next{width:100%}
+.topic{width:100%;margin:12px 0 4px;gap:4px 16px}.topic span:last-child{font-size:.9em}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.translations button{flex-basis:100%;text-align:left}
+#task,h2{overflow-wrap:anywhere}
+@media(max-width:540px){
+  main{margin:0 auto}section{padding:22px 0}.topic{justify-content:center}
+  .sizes{gap:8px}.sizes button{padding:9px 2px;font-size:15px}.sizes span{display:block;font-size:20px;font-weight:650}
+}
 </style><main><header>ENGLISH / PRACTICE <button onclick="home()">В начало</button></header><section id="app"></section></main>
 <script>
-const bank=`
+const general=`
 _ rent, we pay for electricity and water.|Apart from|According to|Помимо аренды мы оплачиваем свет и воду. Apart from здесь добавляет ещё одну статью расходов.
 I need to _ for a deposit on a flat.|save up|give up|Копить на цель — save up for. Give up означает «отказаться».
 The fastest _ in the park has three loops.|rollercoaster|lift|Американские горки легко узнать по подсказке three loops — три мёртвые петли.
@@ -62,23 +70,135 @@ _ the latest report, sales rose by 8%.|According to|Apart from|По данным
 Engineers will _ a safety inspection tomorrow.|carry out|carry away|Carry out an inspection — провести проверку.
 Our support team knows how to _ complaints.|deal with|deal to|Deal with complaints — работать с жалобами. Нужен предлог with.
 The stadium has a seating _ of 45,000.|capacity|quantity|Seating capacity — количество зрительских мест, то есть вместимость.
-`.trim().split('\n').map(l=>l.split('|')),app=document.querySelector('#app')
+`.trim().split('\n').map(l=>l.split('|'))
+const personality=`
+Grandpa is very _. He greets us with a big hug and always tells us how much he loves us.|affectionate|rebellious|ласковый, любящий|Дедушка открыто проявляет нежность. A big hug — крепкое объятие.
+Maya is very _. She's just started working in a café and already plans to own a chain of restaurants.|ambitious|insecure|амбициозный, целеустремлённый|Майя ставит перед собой большую цель. Для ambitious важна сама цель, а для competitive — желание обойти других.
+I felt _ about the exam results and kept checking my phone all night.|anxious|self-confident|тревожный, беспокойный, волнующийся|Я переживал из-за результатов экзамена. Be anxious about something — беспокоиться о чём-либо.
+My brother is so _ that he even tells us where to sit at dinner.|bossy|patient|властный, любящий командовать|Брат указывает всем, что делать. Bossy обычно звучит неодобрительно.
+The host was so _ that he won everyone over with a smile and a funny story.|charming|moody|обаятельный, очаровательный|Won everyone over значит «расположил всех к себе». Именно в этом проявилось его обаяние.
+Even when we play cards for fun, Leo keeps score and hates losing. He's very _.|competitive|affectionate|конкурентоспособный, соперничающий|Лео важно победить даже в игре с друзьями. О человеке часто говорят «любит соревноваться».
+It was _ of Eva to tell the cashier that he'd given her too much change.|honest|selfish|честный|Ева могла оставить лишнюю сдачу себе, но сама сказала кассиру об ошибке.
+My daughter is so _ that she invented a whole world with its own language for her toy animals.|imaginative|bossy|обладающий богатым воображением, изобретательный|Девочка придумала целый мир и даже язык. Imaginative описывает того, кто легко придумывает новое.
+Since moving out, Dan has become more _. He cooks, pays his bills and makes decisions on his own.|independent|spoilt|независимый, самостоятельный|On his own означает «самостоятельно». Дэн справляется с повседневными делами без посторонней помощи.
+Even after winning the prize, I still felt _ about my writing and doubted that I had any talent.|insecure|self-confident|неуверенный в себе, закомплексованный|Даже премия не помогла поверить в свой талант. Feel insecure about something — сомневаться в себе в какой-то области.
+When the team lost, Ben took responsibility instead of blaming others. That was very _ of him.|mature|childish|зрелый, взрослый (о человеке)|Бен повёл себя по-взрослому и взял ответственность на себя. Здесь речь о поведении, а не о возрасте.
+Jess has been so _ lately. One minute she's laughing, the next she's angry for no obvious reason.|moody|patient|подверженный перепадам настроения, угрюмый|Настроение Джесс резко меняется. One minute … the next … подчёркивает, как быстро это происходит.
+My driving instructor is very _. She explains the same thing ten times without getting annoyed.|patient|moody|терпеливый|Инструктор спокойно повторяет объяснение. Be patient with someone — быть терпеливым с кем-то.
+As a teenager, Sam was _. Whenever his parents made a rule, he broke it on purpose.|rebellious|sensible|мятежный, непокорный|Сэм нарочно нарушал правила, протестуя против них. On purpose значит «намеренно».
+You can count on Rosa. If she promises to pick you up, she's always there on time. She's very _.|reliable|forgetful|надёжный|You can count on Rosa — «на Розу можно положиться». Она всегда выполняет обещания.
+Nina was so _ before her first solo concert that she smiled and said, “I know I can do this.”|self-confident|insecure|уверенный в себе|Нина верит в свои силы. В английском self-confident пишется через дефис.
+It was _ of Max to eat the whole pizza when he knew the others were hungry too.|selfish|generous|эгоистичный|Макс думал только о себе. Selfish описывает человека, который не учитывает интересы других.
+Ella is very _. She always takes a paper map in case her phone runs out of battery.|sensible|sensitive|благоразумный, рассудительный|Взять карту на случай, если телефон разрядится, — разумное решение. Sensitive значит «чувствительный».
+Lily is very _ to other people's feelings. She notices when someone is upset and chooses her words carefully.|sensitive|sensible|чувствительный, чуткий|Лили тонко чувствует настроение других. Sensitive to — «чуткий к», а sensible — «рассудительный».
+Tom is so _ that he makes friends everywhere and loves chatting to strangers on the train.|sociable|shy|общительный, компанейский|Тому нравится общаться даже с незнакомыми людьми. Sociable описывает того, кто любит быть в компании.
+The twins are _. They get everything they ask for and scream whenever someone says “no”.|spoilt|patient|избалованный|Близнецы привыкли получать всё, что хотят. Британское spoilt и американское spoiled здесь означают одно и то же.
+Even after we showed him the right answer, Jack was too _ to change his mind.|stubborn|open-minded|упрямый|Джек упорно стоял на своём. Too stubborn to change his mind — слишком упрямый, чтобы передумать.
+`.trim().split('\n').map(line=>{
+  const [sentence,word,alternative,meaning,note]=line.split('|')
+  return [sentence,word,alternative,`${word} — ${meaning}. ${note}`,meaning]
+})
+const bank=[...general,...personality],app=document.querySelector('#app')
+document.title=`English Practice • ${bank.length}`
 let list,i,wrong,locked
 const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
-function home(){app.innerHTML=`<small>58 СЛОВ И ВЫРАЖЕНИЙ</small><h1>Английский в ситуациях</h1><p>Финансы, работа, семья и повседневная жизнь. Выберите ответ, восстановите слово по буквам или соберите фразу. После каждого задания вы получите пояснение на русском.</p><h3>Сколько вопросов пройти?</h3><div class="row">${[12,24,36].map(n=>`<button onclick="start(shuffle(bank).slice(0,${n}))">${n} вопросов</button>`).join('')}</div><p>Каждый запуск даёт новую случайную подборку без повторов. В конце можно ещё раз пройти сложные задания.</p>`}
+function home(){
+  app.innerHTML=`
+    <small>${bank.length} СЛОВ И ВЫРАЖЕНИЙ</small>
+    <h1>Английский в ситуациях</h1>
+    <p>Выбирайте перевод, вписывайте слова и собирайте фразы. После каждого ответа вы увидите пояснение на русском.</p>
+    <button class="row gold topic" onclick="start(shuffle(personality))">
+      <span>Характер человека</span><span>${personality.length} слова →</span>
+    </button>
+    <h3>Все темы вперемешку</h3>
+    <div class="sizes">
+      ${[12,24,36].map(n=>`<button onclick="start(shuffle(bank).slice(0,${n}))"><span>${n}</span> ${n===24?'вопроса':'вопросов'}</button>`).join('')}
+    </div>
+    <p>Характер, семья, работа, финансы и повседневная жизнь. Вопросы в подборке не повторяются. В конце можно поработать над ошибками.</p>`
+}
 function start(a){list=a;i=0;wrong=[];show()}
-function show(){locked=false
-let [s,a,b]=list[i],multi=a.includes(' '),mode=i%3===1?1:i%3===2&&multi?2:0
-let parts=shuffle(a.split(' '));if(parts.join(' ')===a)parts.reverse()
-app.innerHTML=`<div class="row"><small>ВОПРОС ${i+1} / ${list.length}</small><small>Верно · ${i-wrong.length}</small></div><progress value="${i}" max="${list.length}"></progress><p>${['Выберите один из двух вариантов','Введите пропущенное слово или выражение по подсказке','Нажмите на слова в правильном порядке'][mode]}</p><h2 lang="en">${s.replace('_','<b>_____</b>')}</h2><div id="task" class="row"></div><div id="feedback"></div>`
-let t=document.querySelector('#task')
-if(!mode)shuffle([a,b]).forEach(x=>{let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>check(x);t.append(btn)})
-else if(mode===1){t.innerHTML=`<form style="width:100%"><p style="font-family:monospace">${a.replace(/\B[a-z]/gi,'_')}</p><input aria-label="Ответ" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Ответ на английском"><button class="gold">Проверить</button> <button type="button" onclick="check('')">Не знаю</button></form>`;t.firstChild.onsubmit=e=>{e.preventDefault();check(t.querySelector('input').value)}}
-else{let words=[];t.innerHTML='<article style="width:100%">…</article>';parts.forEach(x=>{let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>{words.push(x);btn.disabled=true;btn.style.opacity=.4;t.firstChild.textContent=words.join(' ')};t.append(btn)});let controls=document.createElement('div');controls.style.width='100%';controls.innerHTML='<button onclick="show()">Сбросить</button> <button class="gold">Проверить</button>';controls.lastChild.onclick=()=>check(words.join(' '));t.append(controls)}}
-const norm=x=>x.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[-‑–]/g,' ').replace(/\s+/g,' ').replace('recognize','recognise').replace('roller coaster','rollercoaster').replace('cannot afford',"can't afford")
-function check(x){if(locked)return;locked=true;let [s,a,b,c]=list[i],ok=norm(x)===norm(a);if(!ok)wrong.push([list[i],x])
-document.querySelector('#task').textContent='Ваш ответ — '+(x.trim()||'пропуск')
-document.querySelector('#feedback').innerHTML=`<article><strong class="${ok?'ok':'bad'}">${ok?'Верно':'Стоит повторить'}</strong><p>${s.replace('_','<b>'+a+'</b>')}</p>${c}</article><button id="next" class="gold" onclick="advance()">${i+1===list.length?'Результат':'Дальше →'}</button>`}
+function showChoices(task,options,answer){
+  shuffle(options).forEach(option=>{
+    const button=document.createElement('button')
+    button.textContent=option
+    button.onclick=()=>check(option,answer)
+    task.append(button)
+  })
+}
+function show(){
+  window.scrollTo(0,0)
+  locked=false
+  const [sentence,answer,alternative,,meaning]=list[i]
+  let mode='choose'
+  if(i%3===1) mode='type'
+  if(i%3===2 && answer.includes(' ')) mode='assemble'
+  if(i%3===2 && meaning) mode='translate'
+  const instructions={
+    choose:'Выберите пропущенное слово или выражение',
+    type:'Введите пропущенное слово или выражение по подсказке',
+    assemble:'Нажмите на слова в правильном порядке',
+    translate:'Выберите перевод выделенного слова'
+  }
+  const highlight=mode==='translate'?answer:'_____'
+  app.innerHTML=`
+    <div class="row"><small>ВОПРОС ${i+1} / ${list.length}</small><small>Верно · ${i-wrong.length}</small></div>
+    <progress value="${i}" max="${list.length}"></progress>
+    <p id="instruction">${instructions[mode]}</p>
+    <h2 lang="en">${sentence.replace('_','<b>'+highlight+'</b>')}</h2>
+    <div id="task" class="row"></div><div id="feedback" aria-live="polite"></div>`
+  const task=document.querySelector('#task')
+  if(mode==='choose') return showChoices(task,[answer,alternative],answer)
+  if(mode==='translate'){
+    task.classList.add('translations')
+    const others=personality.map(row=>row[4]).filter(value=>value!==meaning)
+    return showChoices(task,[meaning,...shuffle(others).slice(0,2)],meaning)
+  }
+  if(mode==='type'){
+    task.innerHTML=`<form style="width:100%">
+      ${meaning?`<p>${meaning}</p>`:''}
+      <p style="font-family:monospace">${answer.replace(/\B[a-z]/gi,'_')}</p>
+      <input aria-label="Ответ" lang="en" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Ответ на английском">
+      <button class="gold">Проверить</button> <button type="button" onclick="check('')">Не знаю</button>
+    </form>`
+    task.firstChild.onsubmit=e=>{e.preventDefault();check(task.querySelector('input').value)}
+    return
+  }
+  const words=[],parts=shuffle(answer.split(' '))
+  if(parts.join(' ')===answer)parts.reverse()
+  task.innerHTML='<article style="width:100%">…</article>'
+  parts.forEach(part=>{
+    const button=document.createElement('button')
+    button.textContent=part
+    button.onclick=()=>{
+      words.push(part)
+      button.disabled=true
+      button.style.opacity=.4
+      task.firstChild.textContent=words.join(' ')
+    }
+    task.append(button)
+  })
+  const controls=document.createElement('div')
+  controls.style.width='100%'
+  controls.innerHTML='<button onclick="show()">Сбросить</button> <button class="gold">Проверить</button>'
+  controls.lastChild.onclick=()=>check(words.join(' '))
+  task.append(controls)
+}
+const norm=x=>x.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[-‑–]/g,' ').replace(/\s+/g,' ').replace('recognize','recognise').replace('roller coaster','rollercoaster').replace('cannot afford',"can't afford").replace(/^spoiled$/,'spoilt')
+function check(x,expected=list[i][1]){
+  if(locked)return
+  locked=true
+  const [,answer,,explanation]=list[i],ok=norm(x)===norm(expected)
+  if(!ok)wrong.push([list[i],x])
+  document.querySelector('#instruction').remove()
+  document.querySelector('#app h2 b').textContent=answer
+  document.querySelector('#task').textContent=ok?'':'Ваш ответ — '+(x.trim()||'пропуск')
+  document.querySelector('#feedback').innerHTML=`
+    <article>
+      <strong class="${ok?'ok':'bad'}">${ok?'Верно':'Стоит повторить'}</strong>
+      <p>${explanation}</p>
+    </article>
+    <button id="next" class="gold" onclick="advance()">${i+1===list.length?'Результат':'Дальше →'}</button>`
+}
 function advance(){if(++i<list.length)return show()
 app.innerHTML=`<small>РЕЗУЛЬТАТ</small><h1>${i-wrong.length} из ${i} · ${Math.round(100*(i-wrong.length)/i)}%</h1><div class="row">${wrong.length?'<button class="gold" onclick="start(wrong.map(w=>w[0]))">Повторить ошибки</button>':'Все ответы верны!'}<button onclick="home()">Новый тест</button></div>`+wrong.map(([[s,a,b,c]])=>`<article>${s.replace('_','<b>'+a+'</b>')}<p>${c}</p></article>`).join('')}
 home()
